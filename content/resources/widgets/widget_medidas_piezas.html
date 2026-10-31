@@ -83,7 +83,7 @@ label.chk input{width:auto;min-height:0}
   </section>
   <section class="zona panel" aria-live="polite" id="panel"></section>
 </div>
-<p class="nota">Las medidas en mm. Todos los taladros y la ranura son <b>pasantes</b>: atraviesan la pieza de lado a lado. Con estas medidas tu pieza queda definida por completo; decidir en qué vista va cada cota y dónde colocarla es tu trabajo en las láminas.</p>
+<p class="nota">Las medidas en mm. Todos los taladros y la ranura son <b>pasantes</b>: atraviesan de lado a lado el material en el que están (en la horquilla, solo el ala izquierda). Con estas medidas tu pieza queda definida por completo; decidir en qué vista va cada cota y dónde colocarla es tu trabajo en las láminas.</p>
 
 <script>
 const PIEZAS = [{"idx": 0, "num": 1, "nombre": "Escuadra en L", "ops": "extrusión + taladros", "esp_es": "grosor de la base", "tal_es": "los dos taladros", "fijas": {"A": 50, "F": 30, "H": 28}, "geo": {"ala": 8, "taladros": [[16, 20], [36, 20]]}, "muestra": {"e": 8, "t": 9}}, {"idx": 1, "num": 2, "nombre": "Brida circular", "ops": "revolución + taladros", "esp_es": "altura del disco", "tal_es": "los tres taladros", "fijas": {"D": 48}, "geo": {"n": 3, "r_circulo": 14, "fase": 0.5235987755982988}, "muestra": {"e": 10, "t": 9}}, {"idx": 2, "num": 3, "nombre": "Polea con garganta", "ops": "revolución", "esp_es": "ancho de la garganta", "tal_es": "el taladro central", "fijas": {"D": 44}, "geo": {"pestana": 4, "profundidad": 7}, "muestra": {"e": 12, "t": 11}}, {"idx": 3, "num": 4, "nombre": "Pletina ranurada", "ops": "extrusión + corte", "esp_es": "grosor de la pletina", "tal_es": "el taladro y el ancho de la ranura", "fijas": {"A": 60, "F": 26}, "geo": {"taladro_x": 13, "ranura_x": [34, 48]}, "muestra": {"e": 8, "t": 10}}, {"idx": 4, "num": 5, "nombre": "Casquillo excéntrico", "ops": "revolución + taladro descentrado", "esp_es": "altura del casquillo", "tal_es": "el taladro descentrado", "fijas": {"D": 40}, "geo": {"excentricidad": 10}, "muestra": {"e": 14, "t": 9}}, {"idx": 5, "num": 6, "nombre": "Horquilla en U", "ops": "extrusión + corte + taladro", "esp_es": "grosor de la base", "tal_es": "el taladro pasante", "fijas": {"A": 46, "F": 34, "H": 30}, "geo": {"ala": 8}, "muestra": {"e": 8, "t": 9}}];
@@ -240,14 +240,20 @@ function escena(p, v) {
     cara([[A-a,0,H],[A,0,H],[A,F,H],[A-a,F,H]], [ar([A-a,0,H],[A,0,H],mAla), ar([A-a,0,H],[A-a,F,H],mF),
       ar([A,0,H],[A,F,H],mF), ar([A-a,F,H],[A,F,H],mAla)]);
     cara([[A,0,0],[A,0,H],[A,F,H],[A,F,0]], [ar([A,0,0],[A,0,H],mH), ar([A,0,0],[A,F,0],mF)]);
-    const L = r + 2.5;
-    agujero(arcoYZ(A, F / 2, zc, r), pasante(`Atraviesa las DOS alas por el mismo eje. Está centrado en el fondo (a ${fmt(F / 2)} de la cara delantera y de la trasera) y a media altura de las alas: ${v.eNum ? fmt(zc) : `(${fmt(H)} + e)/2`} desde el suelo.`),
-      [re([A, F / 2 - L, zc], [A, F / 2 + L, zc]), re([A, F / 2, zc - L], [A, F / 2, zc + L]),
-       rc([A, F, zc], [A, F / 2, zc], fmt(F / 2)),
-       rc([A, F / 2, 0], [A, F / 2, zc], v.eNum ? fmt(zc) : `(${fmt(H)} + e)/2`, !v.eNum)]);
     cara([[0,F,0],[A,F,0],[A,F,H],[A-a,F,H],[A-a,F,e],[a,F,e],[a,F,H],[0,F,H]],
       [ar([0,F,0],[A,F,0],mA), ar([0,F,0],[0,F,H],mH), ar([a,F,e],[a,F,H],mHe),
        ar([A-a,F,e],[A-a,F,H],mHe), ar([a,F,e],[A-a,F,e],mHu)]);
+    // Taladro SOLO en el ala izquierda (decisión de Pepe, 2026-10-31, EVAL-024). Su cara
+    // exterior no se ve en esta perspectiva: se dibuja en la cara INTERIOR (x = a), que
+    // se ve por dentro de la U. La cota de altura arranca en el fondo del hueco, que es
+    // donde empieza esa cara. Va el último para quedar por encima al tocarlo.
+    const L = r + 2.5;
+    const zSuelo = v.eNum ? fmt(zc) : `(${fmt(H)} + e)/2`;
+    const zFondo = v.eNum ? fmt(zc - e) : `(${fmt(H)} − e)/2`;
+    agujero(arcoYZ(a, F / 2, zc, r), pasante(`Solo atraviesa el ala IZQUIERDA: la derecha no lleva taladro. Por eso aquí lo ves desde dentro de la U. Está centrado de delante a atrás (a ${fmt(F / 2)} de la cara delantera y de la trasera) y a media altura del ala: a ${zSuelo} del suelo, que es lo mismo que ${zFondo} por encima del fondo del hueco.`),
+      [re([a, F / 2 - L, zc], [a, F / 2 + L, zc]), re([a, F / 2, zc - L], [a, F / 2, zc + L]),
+       rc([a, F, zc], [a, F / 2, zc], fmt(F / 2)),
+       rc([a, F / 2, e], [a, F / 2, zc], zFondo, !v.eNum)]);
   }
   return S;
 }
