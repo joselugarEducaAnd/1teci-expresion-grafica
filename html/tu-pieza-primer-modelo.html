@@ -62,19 +62,29 @@
 <p>Ahora sí: tu pieza, tus medidas. Aplica el recorrido de la sesión anterior a
 <strong>tu encargo</strong>, y mete tus dos medidas <strong>como variables</strong>,
 no como números sueltos.</p>
-<p>Tu pieza va en un documento <strong>nuevo</strong> de Onshape, no en el de la pieza de ejemplo: créalo al empezar, ponle el nombre de tu encargo (como <code>pieza3_11_9</code>) y modela en él desde el primer paso. Además de la lista de operaciones, Onshape guarda solo un <strong>historial de versiones</strong> con cada cambio que haces. No son lo mismo: la lista dice cómo está construida la pieza; el historial, cómo la has ido construyendo tú, sesión a sesión. Por eso, al entregar, compartirás el documento conmigo.</p>
+<p>Tu pieza va en un documento <strong>nuevo</strong> de Onshape, no en el de la pieza de ejemplo: créalo al empezar, ponle el nombre de tu encargo (como <code>pieza3_11_9</code>) y modela en él desde el primer paso. Además de la lista de operaciones, Onshape guarda por su cuenta un <strong>historial</strong> con cada cambio que haces (botón <strong>Versiones e historial</strong>). No son lo mismo: la lista dice cómo está construida la pieza; el historial, cómo la has ido construyendo tú, sesión a sesión. Por eso, al entregar, compartirás el documento conmigo.</p>
 <div class="marco marco-teoria"><p class="marco-titulo">Cómo se usa una variable</p>
 <p>Al acotar el boceto, en vez de escribir <code>8</code>, escribe
 <code>#espesor</code>. La cota queda <strong>enlazada</strong>: si cambias el valor de
-la variable, la pieza entera se actualiza sola.</p></div>
+la variable, la pieza entera se actualiza sola.</p>
+<p>No es solo para el boceto. En <strong>Extrusión</strong>, escribe <code>#espesor</code> en la profundidad si ese es tu espesor. En <strong>Taladro</strong>, escribe <code>#taladro</code> en el diámetro.</p>
+<p><strong>Cuidado con las alas.</strong> En la pieza de ejemplo, la base y el ala usan las dos <code>#espesor</code>. En las piezas 1 y 6 no: la base lleva <code>#espesor</code> y las alas, un 8 fijo.</p></div>
 <h3>El plano de partida</h3>
-<p>Todo boceto se dibuja sobre un plano. Al empezar, Onshape te da tres, que se cruzan en el origen: <strong>Top</strong>, el horizontal, que ves de frente desde la cara <em>Planta</em> del cubo de vista; <strong>Front</strong>, el de la cara <em>Alzado</em>; y <strong>Right</strong>, el de la cara <em>Derecha</em>. El boceto base va en el plano donde su forma se ve <strong>de verdad</strong>, sin deformar: la del perfil que luego vas a extruir o a hacer girar. En la pieza de ejemplo, la L se ve entera mirando la pieza de lado, y por eso su boceto va en el plano Right. La elección decide cómo queda colocada tu pieza y qué vista te ofrecerá Onshape como frontal al hacer el plano. Piénsala antes de dibujar: en la memoria del dosier tendrás que explicarla.</p>
+<p>Todo boceto se dibuja sobre un plano. Al empezar, Onshape te da tres:</p>
+<table class="tabla-datos">
+<thead><tr><th>Plano</th><th>Qué es</th><th>Cara del cubo</th></tr></thead>
+<tbody>
+<tr><td><strong>Top</strong></td><td>el suelo: lo ves desde arriba</td><td><em>Planta</em></td></tr>
+<tr><td><strong>Front</strong></td><td>la pared de enfrente</td><td><em>Alzado</em></td></tr>
+<tr><td><strong>Right</strong></td><td>la pared del lado derecho</td><td><em>Derecha</em></td></tr>
+</tbody></table>
+<p> El boceto base va en el plano donde su forma se ve <strong>de verdad</strong>, sin deformar: la del perfil que luego vas a extruir o a hacer girar. En la pieza de ejemplo, la L se ve entera mirando la pieza de lado, y por eso su boceto va en el plano Right. La elección decide cómo queda colocada tu pieza y qué vista te ofrecerá Onshape como frontal al hacer el plano. Piénsala antes de dibujar y <strong>apunta en una línea por qué la elegiste</strong>: la necesitarás para el texto de tu dosier. «Porque es más fácil» no vale; di qué se ve en ese plano.</p>
 <h3>El orden que menos problemas da</h3>
 <ol>
 <li>Crea las dos <strong>variables</strong> con los valores de tu encargo.</li>
 <li>Dibuja el <strong>boceto base</strong> sobre un plano y restríngelo del todo.</li>
-<li><strong>Extruye</strong> para tener el volumen principal.</li>
-<li>Añade el resto de operaciones, cada una sobre su propio boceto.</li>
+<li>Crea el <strong>volumen principal</strong>: con <strong>Extrusión</strong> o, si tu pieza es redonda, también con <strong>Hacer revolución</strong>.</li>
+<li>Añade el resto de operaciones, cada una sobre su propio boceto. En el de un taladro, pon un <strong>punto</strong> y acótalo: si no, puede moverse. Los extremos redondos de la ranura de la pieza 4 se cierran con <strong>Arco tangente</strong>.</li>
 </ol>
 <p><video width="100" height="auto" style="display: block; width: 100%; height: auto;" controls="controls" preload="metadata" aria-label="Vídeo sin sonido, con rótulos: quitar material con una extrusión y redondear aristas">
 <source src="../content/resources/v5_quitar_material_y_redondear.mp4" type="video/mp4" /></video></p>
@@ -84,7 +94,7 @@ la variable, la pieza entera se actualiza sola.</p></div>
 </figure>
 <figure><img src="../content/resources/c21_cuadro_redondeo.png" alt="Cuadro Redondear con las cuatro aristas verticales elegidas y el radio de 3 mm, recuadrados." /><a class="ampliar-fig" href="../content/resources/c21_cuadro_redondeo.png" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>
 </figure>
-<div class="marco marco-actividad"><p class="marco-titulo">La prueba del algodón</p>
+<div class="marco marco-actividad"><p class="marco-titulo">Comprueba que tu boceto aguanta</p>
 <p>Cuando tengas el volumen principal, <strong>cambia el valor de una variable</strong>
 por otro cualquiera y mira qué pasa. Si la pieza se adapta sin romperse, tu boceto
 está bien restringido. Si se deforma o da error, arréglalo <strong>ahora</strong>:

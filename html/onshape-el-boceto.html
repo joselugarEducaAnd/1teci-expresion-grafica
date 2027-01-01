@@ -60,9 +60,16 @@
 <div class="exe-text">
 <section class="level2" id="s5-onshape-boceto">
 <h2>Onshape: el entorno y el boceto paramétrico</h2>
-<p>A partir de aquí trabajas con <strong>Onshape</strong>, un programa de CAD (diseño asistido por ordenador) que funciona en el navegador. Hoy no dibujas tu pieza todavía: recorremos el entorno todos a la vez con la <strong>pieza de ejemplo</strong>.</p>
+<p>A partir de aquí trabajas con <strong>Onshape</strong>, un programa de CAD (diseño asistido por ordenador) que funciona en el navegador. Hoy no dibujas tu pieza todavía: hacemos todos a la vez la <strong>pieza de ejemplo</strong>.</p>
+<ol>
+<li>Entras en <a href="https://cad.onshape.com" target="_blank" rel="noopener">cad.onshape.com</a> con tu cuenta educativa y creas el documento <code>pieza_ejemplo</code> (<strong>Crear → Documento</strong>).</li>
+<li>Compruebas los milímetros y creas dos variables.</li>
+<li>Dibujas la L hasta que se ponga negra.</li>
+</ol>
+<p>No se entrega.</p>
 <p><video width="100" height="auto" style="display: block; width: 100%; height: auto;" controls="controls" preload="metadata" aria-label="Vídeo sin sonido, con rótulos: crear tu documento en Onshape y recorrer el entorno">
 <source src="../content/resources/v1_tu_documento_en_onshape.mp4" type="video/mp4" /></video></p>
+<p>En el vídeo, el documento lleva el nombre de un encargo. El de hoy se llama <code>pieza_ejemplo</code>.</p>
 <figure><img src="../content/resources/c02_pantalla_part_studio.png" alt="Pantalla completa del Part Studio: barra de herramientas arriba, lista de operaciones a la izquierda, los tres planos en el centro y el cubo de vista arriba a la derecha, recuadrado." /><a class="ampliar-fig" href="../content/resources/c02_pantalla_part_studio.png" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>
 </figure>
 <figure><img src="../content/resources/c04_cubo_de_vista.png" alt="Vista de frente del plano Right con el cubo de vista, recuadrado, mostrando la cara «Derecha»." /><a class="ampliar-fig" href="../content/resources/c04_cubo_de_vista.png" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>
@@ -82,8 +89,8 @@
 <h3>Antes de dibujar: las unidades y las variables</h3>
 <p><video width="100" height="auto" style="display: block; width: 100%; height: auto;" controls="controls" preload="metadata" aria-label="Vídeo sin sonido, con rótulos: crear las variables y dibujar un boceto bien restringido">
 <source src="../content/resources/v2_variables_y_boceto.mp4" type="video/mp4" /></video></p>
-<p>Una <strong>variable</strong> es una medida con nombre. Guardas en ella un valor (por ejemplo, <code>espesor</code> = 10) y, en las cotas, en lugar del número escribes su nombre. Si un día cambias el valor, cambian a la vez todas las cotas que la usan, y con ellas la pieza. Por eso tus dos medidas de encargo irán en dos variables. En Onshape las variables también son operaciones de la lista, así que hay que crearlas antes de usarlas.</p>
-<p>Comprueba que el documento trabaja en <strong>milímetros</strong>. Después crea las dos <strong>variables</strong> de tu encargo con la herramienta <strong>Variable</strong>: <code>espesor</code> y <code>taladro</code>.</p>
+<p>Una <strong>variable</strong> es una medida con nombre. Guardas en ella un valor (por ejemplo, <code>espesor</code> = 10) y, en las cotas, en lugar del número escribes su nombre. Si un día cambias el valor, cambian a la vez todas las cotas que la usan, y con ellas la pieza. Por eso tus dos medidas de encargo irán en dos variables. A la izquierda, Onshape apunta en una <strong>lista</strong> todo lo que haces, por orden. La variable tiene que estar en esa lista antes que el dibujo que la usa.</p>
+<p>Comprueba que el documento trabaja en <strong>milímetros</strong>. Después crea dos variables con la herramienta <strong>Variable</strong>, con los valores de la pieza de ejemplo: <code>espesor</code> = 10 y <code>taladro</code> = 12. Con tu pieza harás lo mismo, con tus medidas.</p>
 <figure><img src="../content/resources/c03_unidades_millimeter.png" alt="Cuadro «Unidades de área de trabajo» con la unidad de longitud en «Millimeter», recuadrada." /><a class="ampliar-fig" href="../content/resources/c03_unidades_millimeter.png" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>
 </figure>
 <figure><img src="../content/resources/c05_cuadro_variable.png" alt="Cuadro de la variable con el nombre «espesor» y el valor 10, recuadrados." /><a class="ampliar-fig" href="../content/resources/c05_cuadro_variable.png" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>
@@ -96,8 +103,8 @@
 </ul>
 </div>
 <h3>El boceto: restricciones frente a cotas</h3>
-<p>Un boceto son líneas, círculos y arcos sobre un plano. Lo que lo convierte en paramétrico son las <strong>restricciones</strong>: «esta línea es horizontal», «estos dos círculos tienen el mismo radio», «este punto coincide con el origen».</p>
-<p>Las restricciones fijan la <strong>forma</strong>; las <strong>cotas</strong>, que se ponen con la herramienta <strong>Cota</strong>, fijan el <strong>tamaño</strong>: «esta línea mide 40», «este espesor vale <code>#espesor</code>». Hacen falta las dos cosas. Mientras a un boceto le falte alguna, Onshape lo dibuja en <strong>azul</strong>, y si arrastras uno de sus puntos, se mueve. Cuando ya no queda nada libre, todo se pone en <strong>negro</strong>: el boceto está <strong>totalmente definido</strong>, que es lo que llamamos bien restringido. Las capturas lo muestran con la L de la pieza de ejemplo: primero en azul y después en negro, con sus cotas.</p>
+<p>Un boceto son líneas, círculos y arcos sobre un plano. <strong>Paramétrico</strong> quiere decir que, si cambias una medida, el dibujo se rehace solo. Eso se consigue con las <strong>restricciones</strong>: «esta línea es horizontal», «estos dos círculos tienen el mismo radio», «este punto coincide con el origen».</p>
+<p>Las restricciones fijan la <strong>forma</strong>; las <strong>cotas</strong>, que se ponen con la herramienta <strong>Cota</strong>, fijan el <strong>tamaño</strong>: «esta línea mide 40», «este espesor vale <code>#espesor</code>». Hacen falta las dos cosas. Mientras a un boceto le falte alguna, Onshape lo dibuja en <strong>azul</strong>, y si arrastras uno de sus puntos, se mueve. Cuando ya no queda nada libre, todo se pone en <strong>negro</strong>: el boceto está <strong>totalmente definido</strong>, que es lo que llamamos bien restringido. Si todo parece bien y sigue azul, casi siempre falta lo mismo: unir una esquina o el centro al <strong>origen</strong>, el punto donde se cruzan los planos. Las capturas lo muestran con la L de la pieza de ejemplo: primero en azul y después en negro, con sus cotas.</p>
 <figure><img src="../content/resources/c06_boceto_plano_right.png" alt="Boceto nuevo, todavía vacío, visto de frente: el cuadro del boceto indica «Plano Right» y el cubo muestra la cara «Derecha»; ambos recuadrados." /><a class="ampliar-fig" href="../content/resources/c06_boceto_plano_right.png" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>
 </figure>
 <figure><img src="../content/resources/c07_l_dibujada_azul.png" alt="La L dibujada con la herramienta Línea, aún en azul (sin restringir), con la esquina en el origen." /><a class="ampliar-fig" href="../content/resources/c07_l_dibujada_azul.png" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>

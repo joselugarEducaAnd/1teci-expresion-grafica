@@ -2,7 +2,7 @@
 <rect x="0" y="0" width="100%" height="100%" fill="#ffffff"/>
 <text x="6.00" y="9.00" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="4.4" font-weight="bold" fill="#22425c" text-anchor="start">EL CAJETÍN DE ONSHAPE ESTÁ EN INGLÉS</text>
 <text x="6.00" y="15.50" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="2.9" font-weight="normal" fill="#1a1a1a" text-anchor="start">La plantilla estándar rotula en inglés aunque el programa esté en español. No es un fallo: es el idioma</text>
-<text x="6.00" y="20.00" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="2.9" font-weight="normal" fill="#1a1a1a" text-anchor="start">de la documentación técnica, y lo vas a encontrar en cualquier plano de cualquier empresa.</text>
+<text x="6.00" y="20.00" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="2.9" font-weight="normal" fill="#1a1a1a" text-anchor="start">de la documentación técnica, y lo vas a encontrar en muchos planos.</text>
 <rect x="10.00" y="30.00" width="160.00" height="34.00" rx="0.00" fill="none" stroke="#1a1a1a" stroke-width="0.5"/>
 <line x1="72.00" y1="30.00" x2="72.00" y2="64.00" stroke="#1a1a1a" stroke-width="0.18" stroke-linecap="round"/>
 <line x1="10.00" y1="42.00" x2="72.00" y2="42.00" stroke="#1a1a1a" stroke-width="0.18" stroke-linecap="round"/>
@@ -13,7 +13,7 @@
 <text x="12.00" y="57.00" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="2.2" font-weight="bold" fill="#22425c" text-anchor="start">FIRST ANGLE PROJECTION</text>
 <circle cx="59.00" cy="58.00" r="3.40" fill="none" stroke="#1a1a1a" stroke-width="0.18"/>
 <circle cx="59.00" cy="58.00" r="1.70" fill="none" stroke="#1a1a1a" stroke-width="0.18"/>
-<polygon points="46.00,54.60 54.00,56.30 54.00,59.70 46.00,61.40" fill="none" stroke="#1a1a1a" stroke-width="0.18" stroke-linejoin="round"/>
+<polygon points="46.00,56.30 54.00,54.60 54.00,61.40 46.00,59.70" fill="none" stroke="#1a1a1a" stroke-width="0.18" stroke-linejoin="round"/>
 <line x1="72.00" y1="44.00" x2="170.00" y2="44.00" stroke="#1a1a1a" stroke-width="0.18" stroke-linecap="round"/>
 <line x1="72.00" y1="54.00" x2="170.00" y2="54.00" stroke="#1a1a1a" stroke-width="0.18" stroke-linecap="round"/>
 <line x1="132.00" y1="44.00" x2="132.00" y2="54.00" stroke="#1a1a1a" stroke-width="0.18" stroke-linecap="round"/>
